@@ -5,15 +5,15 @@ export enum NotificationType {
   ACCEPT_REQUEST = "accept_request",
   LIKE = "like",
   COMMENT = "comment",
+  REPLY = "reply",
 }
 
-export interface INotification{
-  _id:Types.ObjectId
-  senderId:Types.ObjectId
-  targetId:Types.ObjectId
-  isRead:Boolean
-  recipient_id:Types.ObjectId
-  type:  NotificationType
-  createdAt:Date
-
+export interface INotification {
+  _id?: Types.ObjectId
+  recipientId: Types.ObjectId
+  senderId: Types.ObjectId
+  targetId: Types.ObjectId
+  type: NotificationType
+  isSeen: boolean
+  createdAt?: Date
 }

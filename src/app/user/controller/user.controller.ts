@@ -126,7 +126,57 @@ blockRequest = async(req:Request,res:Response,next:NextFunction)=>{
   }
 }
 
+createGroup = async(req:Request,res:Response,next:NextFunction)=>{
+    try{
+        const userId = req.user?.sub
+        const group = await this.UserService.createGroup(userId!,req.body)
+        res.json({message:"create group successfully",success:true,data:group})
 
+    }catch(error){
+        next(error)
+    }
+}
+
+
+getGroups = async(req:Request,res:Response,next:NextFunction)=>{
+    try{
+        const userId = req.user?.sub
+        const group = await this.UserService.getGroups(userId!)
+        res.json({message:"ok",success:true,data:group})
+
+    }catch(error){
+        next(error)
+    }
+}
+
+getFriends = async (req: Request, res: Response) => {
+    const friends = await this.UserService.getFriends(req.user!.sub)
+    res.json({ message: 'friends fetched', success: true, data: friends })
+}
+
+getPrivateMessage = async(req:Request,res:Response,next:NextFunction)=>{
+   try{
+        const userId = req.user?.sub
+        const friendId = req.params.friendId
+     const messages = await this.UserService.getPrivateMessage(userId as string ,friendId as string)
+    res.json({message:'ok',success:true,data:messages})
+   }catch(error){
+    next(error)
+   }    
+}
+ 
+
+getGroupMessage = async(req:Request,res:Response,next:NextFunction)=>{
+   try{
+        const userId = req.user?.sub
+        const groupId = req.params.friendId
+     const GMessages = await this.UserService.getPrivateMessage(userId as string ,groupId as string)
+    res.json({message:'ok',success:true,data:GMessages})
+   }catch(error){
+    next(error)
+   }    
+}
 
 
 }
+

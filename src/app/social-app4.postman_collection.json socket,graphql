@@ -1,0 +1,332 @@
+{
+  "info": {
+    "_postman_id": "ccd835e1-961d-4aa5-b8fb-5e0fdca3657e",
+    "name": "social-app4",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "57079027",
+    "_collection_link": "https://go.postman.co/collection/57079027-ccd835e1-961d-4aa5-b8fb-5e0fdca3657e?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "graphql",
+      "item": [
+        {
+          "name": "create post",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": ""
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "create friend req",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": ""
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "accept friend",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": ""
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "create group",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": ""
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "get firends",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": ""
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "send messages",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": ""
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "create comment",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": ""
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "rebly comment",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": ""
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "all comments",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": ""
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "delete comments",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": ""
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "create post",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI2YjIzZjUxMGY3MzJiYzNhMjdhZTI1NjMiLCJuYW1lIjoibGlseSIsImlhdCI6MTc5ODM5OTQxMywiZXhwIjoxNzk4NDAwMzEzfQ.2U7xPyI07fgNbPev-M_gJaaDHIJSPg9eIPTgdGhNZaE",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{ \"title\": \"lily post\", \"content\": \"hello from lily\", \"allowComments\": true }",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:9000/api/post",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "9000",
+          "path": [
+            "api",
+            "post"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "rebly post",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI2YjIzZjQyMTIwOWYzNDg2Y2M4ZTU3MTAiLCJuYW1lIjoibWFoYSIsImlhdCI6MTc5ODM5OTQ0MywiZXhwIjoxNzk4NDAwMzQzfQ.NH1dqWja5OBKJj2jjqUC3TC2V9owNGfxX-V6-wTFX7Y",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{ \"content\": \"nice post\" }",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:9000/api/comment/post/6b31664f30df4e996c336f57",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "9000",
+          "path": [
+            "api",
+            "comment",
+            "post",
+            "6b31664f30df4e996c336f57"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "create comment by myself",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI2YjIzZjUxMGY3MzJiYzNhMjdhZTI1NjMiLCJuYW1lIjoibGlseSIsImlhdCI6MTc5ODM5OTQxMywiZXhwIjoxNzk4NDAwMzEzfQ.2U7xPyI07fgNbPev-M_gJaaDHIJSPg9eIPTgdGhNZaE",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{ \"content\": \"my own comment\" }",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:9000/api/comment/post/6b2c3f1f769b8fac7380e998",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "9000",
+          "path": [
+            "api",
+            "comment",
+            "post",
+            "6b2c3f1f769b8fac7380e998"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "writing",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI2YjIzZjQyMTIwOWYzNDg2Y2M4ZTU3MTAiLCJuYW1lIjoibWFoYSIsImlhdCI6MTc5ODQwMDUxNywiZXhwIjoxNzk4NDAxNDE3fQ.hMLJAiBLTaTJ3XHVTwj0Sxbm9_sQpMqhFPTrxtMerDY",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{ \"content\": \"writing2\" }",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:9000/api/comment/post/6b31664f30df4e996c336f57",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "9000",
+          "path": [
+            "api",
+            "comment",
+            "post",
+            "6b31664f30df4e996c336f57"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "get notifications",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": ""
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "seen",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": ""
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "update all seen",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": ""
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "delete notification",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": ""
+        }
+      },
+      "response": []
+    }
+  ]
+}

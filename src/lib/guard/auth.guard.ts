@@ -8,14 +8,21 @@ interface JwtPayload{
     email:string
     role:string
 }
-export async function authGuard(
-    req:Request,
-    res:Response,
-    _next:NextFunction
-){
+
+export const graphqlAuthGuard = (context:any):JwtPayload=>{
+    const authroization=context.headers?.authorization
+    if(!authroization) throw new AppError("authrization requeried",403)
+        const token = authroization.split(' ')[1]
+    if(!token) throw new AppError("token requeried",403)
+    const payload = jwt.verify(token,env.jwt.accessSecret)as JwtPayload
+    return payload
+}
+
+export async function authGuard(req:Request,res:Response,_next:NextFunction){
     try{
-        const header= req.headers.authorization
-        const token = header?.startsWith('Bearer ') ? header.split(' ')[1]:undefined
+        const authorization= req.headers.authorization
+        if(!authorization) throw new AppError("authrozation required",403)
+        const token = authorization?.split(' ')[1]
         if(!token){
             throw new AppError('no token provided',401)
         }

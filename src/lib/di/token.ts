@@ -1,4 +1,3 @@
-import { FriendRequest } from "../../app/user/repository/request.repository";
 
 export const TOKENS ={
     UserService:Symbol("UserService"),
@@ -18,9 +17,12 @@ export const TOKENS ={
     FriendRequestRepository:Symbol("FriendRequestRepository"),
     FriendListRepository:Symbol("FriendListRepository"),
     BlockListRepository:Symbol("BlockListRepository"),
+    MessageRepository:Symbol("MessageRepository"),
+    GroupRepository:Symbol("GroupRepository"),
 
-
-
+NotificationRepository: Symbol("NotificationRepository"),
+NotificationService: Symbol("NotificationService"),
+NotificationController: Symbol("NotificationController"),
 
 
     S3CloudProvider:Symbol("S3CloudProvider"),

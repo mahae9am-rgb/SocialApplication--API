@@ -19,7 +19,7 @@ constructor(@inject(TOKENS.PostRepository) private readonly PostRepository:PostR
         if (ownerId !== myId) throw new AppError('you are not the owner of this post', 403)
     }
 
-    create = async (myId: string, dto: CreatePostDto) => {
+     create = async (myId: string, dto: CreatePostDto) => {
         const { title, content, allowComments } = dto
         if (!title?.trim()) throw new AppError('title is required', 400)
         if (!content || content.trim().length < 6) throw new AppError('content must be at least 6 characters', 400)

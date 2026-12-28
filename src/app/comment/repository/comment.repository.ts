@@ -16,4 +16,15 @@ export class CommentRepository extends abstractRepository<IComment> {
     async findByPost(postId: string): Promise<commentDocument[]> {
         return commentModel.find({ postId }).sort({ createdAt: 1 })
     }
+    async findMainByPost(postId: string): Promise<commentDocument[]> {
+        return commentModel.find({ postId, parentId: null }).sort({ createdAt: 1 })
+    }
+
+    async findReplies(parentIds: string[]): Promise<commentDocument[]> {
+        return commentModel.find({ parentId: { $in: parentIds } }).sort({ createdAt: 1 })
+    }
+
+    async deleteReplies(parentId: string) {
+    return commentModel.deleteMany({ parentId })
+}
 }

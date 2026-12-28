@@ -4,7 +4,7 @@ import {UserRepository} from "../../app/user/repository/user.repository";
 import {UserController} from "../../app/user/controller/user.controller";
 import { TOKENS } from "./token";
 import { env } from "../config/env";
-
+import { NotificationService } from "../../app/notification/service/notification.service"
 import { S3CloudProvider } from "../../app/pkg/cloud/s3.cloud";
 import { s3CloudProvider } from "../cloud/init";
 import { NodemailerProvider } from "../../app/pkg/email/nodemailer";
@@ -20,17 +20,17 @@ import { CommentController } from "../../app/comment/contoller/comment.controlle
 import { FriendRequest } from "../../app/user/repository/request.repository";
 import { FriendList } from "../../app/user/repository/friend.repository";
 import { BlockList } from "../../app/user/repository/block.repository";
-
+import { GroupRepository } from "../../app/user/repository/group.repository";
+import { MessageRepository } from "../../app/user/repository/message.repository";
+import { NotificationRepository } from "../../app/notification/repository/notification.repository";
 container.registerSingleton<UserService>(TOKENS.UserService,UserService)
 container.registerSingleton(TOKENS.PostService,PostService)
 container.registerSingleton(TOKENS.CommentService,CommentService)
 container.registerSingleton(TOKENS.AuthService,AuthService)
 
-
 container.registerSingleton(TOKENS.UserRepository,UserRepository)
 container.registerSingleton(TOKENS.PostRepository,PostRepository)
 container.registerSingleton(TOKENS.CommentRepository,CommentRepository)
-
 container.registerSingleton(TOKENS.AuthController,AuthController)
 container.registerSingleton<UserController>(TOKENS.UserController,UserController)
  container.registerSingleton<PostController>(TOKENS.PostController,PostController)
@@ -38,8 +38,8 @@ container.registerSingleton(TOKENS.CommentController,CommentController),
 container.registerSingleton(TOKENS.FriendRequestRepository,FriendRequest)
 container.registerSingleton(TOKENS.FriendListRepository,FriendList)
 container.registerSingleton(TOKENS.BlockListRepository,BlockList)
-
-
+container.registerSingleton(TOKENS.GroupRepository,GroupRepository),
+container.registerSingleton(TOKENS.MessageRepository,MessageRepository)
 
 container.registerInstance(TOKENS.S3CloudProvider,s3CloudProvider)
 container.registerInstance(TOKENS.cacheProvider,cacheProvider)

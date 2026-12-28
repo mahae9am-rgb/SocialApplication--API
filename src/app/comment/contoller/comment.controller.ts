@@ -20,7 +20,7 @@ export class CommentController {
     }
 
     getOne = async (req: Request, res: Response) => {
-        const data = await this.commentService.getOne(req.params.id as string)
+        const data = await this.commentService.getByPost(req.params.id as string)
         res.status(200).json({ message: 'comment fetched', data })
     }
 

@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Chat App</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap">
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    #toast {
+      position: fixed;
+      top: 16px;
+      right: 16px;
+      padding: 12px 18px;
+      border-radius: 12px;
+      background: #222a44;
+      color: #fff;
+      font-weight: 700;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, .35);
+      z-index: 1000;
+    }
+    #toast[hidden] { display: none; }
+  </style>
+</head>
+<body>
+  <div id="toast" hidden></div>
+  <div class="app">
+    <aside>
+      <div class="me">
+        <div>
+          <b id="me">…</b>
+          <div class="status"><span class="dot" id="statusDot"></span><span id="status">offline</span></div>
+        </div>
+        <button id="logout" class="glass">Logout</button>
+      </div>
+      <h4 class="cyan">Friends</h4>
+      <ul id="friends"></ul>
+      <h4 class="pink">Groups</h4>
+      <ul id="groups"></ul>
+    </aside>
+    <main>
+      <div id="title">Select a friend or group</div>
+      <div id="typing"></div>
+      <div id="messages"><span class="pill">💬 Pick a conversation to start chatting</span></div>
+      <form id="form" hidden>
+        <input id="input" placeholder="Type a message..." autocomplete="off">
+        <button class="primary send">Send</button>
+      </form>
+    </main>
+  </div>
+  <script src="https://cdn.socket.io/4.7.5/socket.io.min.js"></script>
+  <script>
+    const originalIo = window.io
+    let toastTimer
+
+    window.io = (...args) => {
+      const client = originalIo(...args)
+
+      client.on('notification:new', (n) => {
+        const toast = document.getElementById('toast')
+        toast.textContent = '🔔 New ' + String(n.type).toLowerCase() + ' notification'
+        toast.hidden = false
+        clearTimeout(toastTimer)
+        toastTimer = setTimeout(() => { toast.hidden = true }, 4000)
+      })
+
+      return client
+    }
+  </script>
+  <script src="js/chat.js"></script>
+</body>
+</html>
